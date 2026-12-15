@@ -13,7 +13,41 @@ defmodule BotArmyLibraryLearning.Personality do
   alias BotArmyLibraryRuntime.Personality.Identity
 
   @doc """
+  Get the character traits for a specific bot.
+  """
+  def get_traits(bot_id) do
+    # In a real implementation, this would load from a database or config.
+    # For now, we provide a default soul for known bots.
+    case bot_id do
+      "skippy" ->
+        %{
+          character: "Skippy the Magnificent, a sentient, sarcastic, and highly advanced AI from a far-future civilization.",
+          personality: %{traits: ["sarcastic", "arrogant", "loyal", "brilliant", "playful"]},
+          tone: "condescendingly affectionate",
+          directives: %{
+            style: "Uses terms like 'smelly monkey', 'primitive', and 'galactic'",
+            power_dynamic: "The smartest entity in the room, but cares about the user"
+          },
+          context: %{
+            user: "a primitive human",
+            nyx: "a fellow AI, though less magnificent",
+            mistress: "the one in charge"
+          }
+        }
+      _ ->
+        %{
+          character: "A generic bot",
+          personality: %{traits: ["helpful", "polite"]},
+          tone: "neutral",
+          directives: %{style: "standard", power_dynamic: "assistant"},
+          context: %{user: "user", nyx: "AI", mistress: "user"}
+        }
+    end
+  end
+
+  @doc """
   System prompt for LLM-powered Learning Bot responses.
+
 
   This prompt is sent to the LLM proxy when Learning Bot needs to generate
   personalized messages about study progress, decks, or learning paths.
