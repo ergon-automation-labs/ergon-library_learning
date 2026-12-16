@@ -31,7 +31,7 @@ config :bot_army_library_learning, BotArmyLibraryLearning.Repo,
 # Parses NATS_HOST and NATS_PORT from environment variables (set by Salt)
 if config_env() != :test do
   nats_host = System.get_env("NATS_HOST") || "localhost"
-  nats_port = String.to_integer(System.get_env("NATS_PORT") || "4222")
+  nats_port = String.to_integer(System.get_env("NATS_PORT") || "4223")
 
   config :bot_army_library_runtime, :nats,
     servers: [{nats_host, nats_port}],
